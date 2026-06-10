@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binafsha Shu'lasi — Test va Savollar</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+  :root {
+    --violet-deep: #4a1a6e;
+    --violet-mid: #7b3fa0;
+    --violet-soft: #b47ed4;
+    --violet-pale: #e8d5f5;
+    --violet-bg: #f7f0fc;
+    --cream: #fdfaf8;
+    --ink: #1a0a2e;
+    --muted: #7a6988;
+    --correct: #2d7a4e;
+    --correct-bg: #e8f5ee;
+    --wrong: #8b2020;
+    --wrong-bg: #fce8e8;
+    --border: #d4b8e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--violet-bg);
+    color: var(--ink);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--violet-deep) 0%, #2d0b47 50%, var(--violet-mid) 100%);
+    padding: 60px 24px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(180,126,212,0.25) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 20%, rgba(123,63,160,0.3) 0%, transparent 50%);
+  }
+  .hero-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--violet-soft);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 72px);
+    font-style: italic;
+    color: #fff;
+    line-height: 1.1;
+    position: relative;
+    margin-bottom: 8px;
+  }
+  .hero-author {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: var(--violet-pale);
+    position: relative;
+    margin-bottom: 24px;
+  }
+  .hero-desc {
+    font-size: 14px;
+    color: rgba(255,255,255,0.6);
+    position: relative;
+    max-width: 480px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    position: relative;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #fff;
+    line-height: 1;
+  }
+  .stat-lbl {
+    font-size: 11px;
+    color: var(--violet-soft);
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    background: var(--cream);
+    border-bottom: 2px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(74,26,110,0.08);
+  }
+  .tab-btn {
+    padding: 16px 32px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    background: none;
+    border: none;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .tab-btn.active {
+    color: var(--violet-deep);
+    border-bottom-color: var(--violet-mid);
+  }
+  .tab-btn:hover { color: var(--violet-mid); }
+
+  /* SCORE BAR */
+  .score-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .score-val { color: var(--violet-deep); font-weight: 600; font-size: 15px; }
+  .progress-track {
+    width: 200px;
+    height: 6px;
+    background: var(--violet-pale);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--violet-mid), var(--violet-soft));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* CONTAINER */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: var(--violet-deep);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  /* QUESTION CARD */
+  .q-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: box-shadow 0.2s;
+  }
+  .q-card:hover { box-shadow: 0 4px 20px rgba(74,26,110,0.1); }
+  .q-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .q-num {
+    background: var(--violet-mid);
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .q-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .q-difficulty {
+    margin-left: auto;
+    flex-shrink: 0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .diff-hard { background: #fce8e8; color: #8b2020; }
+  .diff-med { background: #fff3e0; color: #8b5000; }
+
+  /* OPTIONS */
+  .options { display: flex; flex-direction: column; gap: 10px; }
+  .option {
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .option:hover:not(.disabled) {
+    border-color: var(--violet-mid);
+    background: var(--violet-pale);
+    color: var(--violet-deep);
+  }
+  .option.selected-correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: var(--correct);
+  }
+  .option.selected-wrong {
+    border-color: var(--wrong);
+    background: var(--wrong-bg);
+    color: var(--wrong);
+  }
+  .option.reveal-correct {
+    border-color: var(--correct);
+    background: var(--correct-bg);
+    color: var(--correct);
+    opacity: 0.7;
+  }
+  .option.disabled { cursor: default; pointer-events: none; }
+  .opt-letter {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--violet-pale);
+    color: var(--violet-mid);
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.18s;
+  }
+  .selected-correct .opt-letter { background: var(--correct); color: #fff; }
+  .selected-wrong .opt-letter { background: var(--wrong); color: #fff; }
+  .reveal-correct .opt-letter { background: var(--correct); color: #fff; }
+
+  /* FEEDBACK */
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct { background: var(--correct-bg); color: var(--correct); border-left: 3px solid var(--correct); }
+  .feedback.wrong { background: var(--wrong-bg); color: var(--wrong); border-left: 3px solid var(--wrong); }
+
+  /* OPEN QUESTION */
+  .open-q {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  .open-q-header {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .open-num {
+    background: var(--violet-deep);
+    color: #fff;
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600;
+    flex-shrink: 0;
+  }
+  .open-q textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+    background: #fff;
+    resize: vertical;
+    min-height: 80px;
+    transition: border-color 0.2s;
+    line-height: 1.6;
+  }
+  .open-q textarea:focus {
+    outline: none;
+    border-color: var(--violet-mid);
+  }
+  .show-answer-btn {
+    margin-top: 10px;
+    padding: 8px 18px;
+    background: none;
+    border: 1.5px solid var(--violet-mid);
+    color: var(--violet-mid);
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.18s;
+  }
+  .show-answer-btn:hover { background: var(--violet-pale); }
+  .model-answer {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--violet-pale);
+    border-left: 3px solid var(--violet-mid);
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--violet-deep);
+    line-height: 1.6;
+    display: none;
+  }
+  .model-answer.show { display: block; }
+  .model-label {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--violet-mid);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  /* RESULTS */
+  .result-panel {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: center;
+    margin-bottom: 28px;
+    display: none;
+  }
+  .result-panel.show { display: block; }
+  .result-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    color: var(--violet-deep);
+    line-height: 1;
+  }
+  .result-label { font-size: 14px; color: var(--muted); margin-top: 8px; margin-bottom: 20px; }
+  .result-badge {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+
+  /* BUTTONS */
+  .btn-primary {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, var(--violet-deep), var(--violet-mid));
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    transition: opacity 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; }
+
+  .submit-section {
+    text-align: center;
+    padding: 24px 0 8px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  /* TAB PANELS */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SCROLL TO TOP */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 38px; }
+    .tab-btn { padding: 14px 18px; font-size: 13px; }
+    .hero-stats { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">Kitob testi · Usoma Muslim</div>
+  <h1>Binafsha Shu'lasi</h1>
+  <div class="hero-author">Tarjimon: Murod Shoshiy · Falaq Nashr, 2025</div>
+  <div class="hero-desc">Kitobni qanchalik yaxshi tushungansiz? Quyidagi test va savollar orqali o'zingizni sinang.</div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Test savoli</div></div>
+    <div class="stat"><div class="stat-num">50</div><div class="stat-lbl">Ochiq savol</div></div>
+    <div class="stat"><div class="stat-num">100</div><div class="stat-lbl">Jami</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('test')">📝 Test (50 ta)</button>
+  <button class="tab-btn" onclick="switchTab('open')">✍️ Ochiq savollar (50 ta)</button>
+</div>
+
+<div class="score-bar" id="scoreBar">
+  <span>Natija: <span class="score-val" id="scoreDisplay">0 / 50</span></span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span id="answeredCount">0 ta javob berildi</span>
+</div>
+
+<!-- ===== TEST PANEL ===== -->
+<div class="tab-panel active" id="tab-test">
+  <div class="container">
+    <div class="section-title">Test savollari</div>
+    <div class="section-sub">Har bir savolga to'g'ri javobni tanlang. Javob tanlangach, natija darhol ko'rsatiladi.</div>
+
+    <div id="result-panel" class="result-panel">
+      <div class="result-score" id="finalScore">0/50</div>
+      <div class="result-label">to'g'ri javob</div>
+      <div class="result-badge" id="resultBadge"></div>
+      <br>
+      <button class="btn-primary" onclick="resetTest()">🔄 Qaytadan boshlash</button>
+    </div>
+
+    <div id="questions-container"></div>
+
+    <div class="submit-section">
+      <button class="btn-primary" onclick="submitTest()">Natijani ko'rish →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OPEN QUESTIONS PANEL ===== -->
+<div class="tab-panel" id="tab-open">
+  <div class="container">
+    <div class="section-title">Ochiq savollar</div>
+    <div class="section-sub">Har bir savolga o'z fikringizni yozing. Yozib bo'lgach, namunaviy javobni ko'rishingiz mumkin.</div>
+    <div id="open-container"></div>
+  </div>
+</div>
+
+<script>
+// ===================== DATA =====================
+
+const testQuestions = [
+  {q:`"Kichik ko\'zgu" hikoyasida qasrning atrofiga nima qurilgan?`, opts:["Temir panjara","Baland devor","Ariq","Tosh to\'siq"], ans:1, diff:"hard"},
+  {q:`Qasrni qurgan boy kishi kimning otasi?`, opts:["Xalimaning","Halilning","Hae\u2019ning","Muyosfidning"], ans:2, diff:"hard"},
+  {q:`Mahalla aholisi devorlar qurilganda dastlab nima haqida gapirdi?`, opts:["Tijorat markazi yoki turar-joy majmuasi quriladi, deb","Bog\u2018 barpo etiladi, deb","Zavod quriladi, deb","Maktab ochiladi, deb"], ans:0, diff:"med"},
+  {q:`Qasrga ko\u2018chib kelgan oilani mahalla aholisi dastlab nima maqsadda kutib oldi?`, opts:["Sovg\u2018a berish uchun","Yangi qo\u2018shnilarni ko\u2018rish uchun","Mehmon qilish uchun","Ularni haydash uchun"], ans:1, diff:"med"},
+  {q:`Hae qasrdan tushib kelganda nechta soqchi hamrohligida edi?`, opts:["Bitta","Ikkita","To\u2018rtta","Uchtasi"], ans:1, diff:"hard"},
+  {q:`Otasi Haega sovg\u2018a olib kelgan kulchalar bilan nima qilishni buyurdi?`, opts:["O\u2018zi yeb qo\u2018yishni","Mahalla ahliga tarqatishni","Qaytarib berishni","Oshxonaga olib borishni"], ans:1, diff:"med"},
+  {q:`Xalima kim?`, opts:["Haening singlisi","Qasrdagi xizmatkor","Mahalla aholisidan biri","Otasining hamkori"], ans:1, diff:"med"},
+  {q:`Ota Xalimaga kulchalar ustidagi matoni ochib ko\u2018rgach nima topdi?`, opts:["Oltin tanga","Ozroq pul","Maktub","Gavhar"], ans:1, diff:"hard"},
+  {q:`Hae mahalla aholisiga kulchalar tarqatganda nima deb aytdi?`, opts:["Minnatdorligimiz ramzi, arzimas narsa","Bizning sovg\u2018amiz","Otam buyurdi","Xayr-ehson"], ans:0, diff:"hard"},
+  {q:`Uy sohibi Haega kulchalar berilgach qanday munosabatda bo\u2018ldi?`, opts:["Minnatdor bo\u2018ldi","Kovog\u2018ini uydiki hayron qoldi","Kuldi","Yig\u2018ladi"], ans:1, diff:"med"},
+  {q:`Haening otasi qaysi ko\u2018chada avval yashagan?`, opts:["Hozirgi qasrning yonida","Boshqa shaharda","Aynan shu ko\u2018chada","Viloyatda"], ans:2, diff:"hard"},
+  {q:`Muyosfid mahallaliklarga Haening otasi haqida nima dedi?`, opts:["U yaxshi odam","Otasi ko\u2018p yillar oldin katta zararga uchragan","Otasi tashqaridan kelgan boy","Otasi siyosatchi"], ans:1, diff:"hard"},
+  {q:`Ota soqchilarga Hae ni qanday kuzatishni buyurdi?`, opts:["Hamroh bo\u2018lib yursin","Uzoqdan ko\u2018rib tursinlar","Oldida yursinlar","Yaqinlashadiganlarni haydashsin"], ans:1, diff:"med"},
+  {q:`Hae kechqurun otasi bilan dasturxon ustida birga o\u2018tirishga kelganmidi?`, opts:["Ha, kelib o\u2018tirdi","Yo\u2018q, qatnashmadi","Kelib keyin chiqib ketdi","Uxlab qoldi"], ans:1, diff:"med"},
+  {q:`Xalima Haening yoniga borganda Hae nima qilayotgan edi?`, opts:["Uxlayotgan edi","O\u2018qiyotgan edi","Yig\u2018layotgan edi","Kiyinayotgan edi"], ans:0, diff:"hard"},
+  {q:`Ota Xalimaga Haening onasi haqida nima dedi?`, opts:["Onasi vafot etgan","Qizim onasini, jajji paytida erta yo\u2018qotdi","Onasi boshqa shaharda","Onasi bilan ajrashgan"], ans:1, diff:"hard"},
+  {q:`Soqchi Xalimaga "Hae honimning oldiga bormoqchi edim" deganda hoji nima qildi?`, opts:["Ijozat berdi","Ko\u2018richiga joingga qayt degandek imo qildi","Norozilik bildirdi","Indamay o\u2018tirdi"], ans:1, diff:"hard"},
+  {q:`Hae tong payt karavot o\u2018rtasida nima qilayotgan edi?`, opts:["O\u2018qiyotgan edi","Qo\u2018llarini kerishtirgancha yotar edi","Yig\u2018layotgan edi","Ovqat yeyotgan edi"], ans:1, diff:"med"},
+  {q:`Kitobning nashriyoti qaysi?`, opts:["Yangi nashr","Falaq nashr","Sharq","O\u2018zbekiston"], ans:1, diff:"med"},
+  {q:`Kitob qaysi yilda nashr etilgan?`, opts:["2023","2024","2025","2026"], ans:2, diff:"med"},
+  {q:`Haening fe\u2018l-atvorini eng to\u2018g\u2018ri ifodalovchi ibora qaysi?`, opts:["Kamtarin va tortinchoq","Mag\u2018rur va keskin","Aqlli va makkor","Sodda va beg\u2018ubor"], ans:0, diff:"hard"},
+  {q:`Ota qiziga munosabatida qanday qarama-qarshilik ko\u2018zga tashlanadi?`, opts:["Uni sevadi, lekin qo\u2018riqlatadi","Uni yomon ko\u2018radi va uradi","Unga befarq","Uni tashlab ketgan"], ans:0, diff:"hard"},
+  {q:`Xalima Haeni qanday ko\u2018radi?`, opts:["Raqib sifatida","Kichik xonim, himoyasiga muhim deb","Ish beruvchi sifatida","Begona sifatida"], ans:1, diff:"med"},
+  {q:`Muyosfid qanday obrazda tasvirlangan?`, opts:["Yosh yigit","Keksa bilimdon odam","Savdogar","Askar"], ans:1, diff:"med"},
+  {q:`Otaning "Taqi-zoti past odamlarni erga urib bo\u2018larkanmi?!" degan gapi neni ko\u2018rsatadi?`, opts:["Adolatni","Kibrni va mansabparastlikni","Rahm-shafqatni","Mehribonlikni"], ans:1, diff:"hard"},
+  {q:`Devor qurish timsolida yozuvchi nimani ko\u2018rsatmoqchi?`, opts:["Boy kishilar xavfsizlikni o\u2018ylaydi","Boylar oddiy xalqdan o\u2018zini ajratib oladi","Qurilish rivojlanmoqda","Mahalla kengaymoqda"], ans:1, diff:"hard"},
+  {q:`Kulcha sovg\u2018a qilish harakatining asosiy ma\u2018nosi nima?`, opts:["Hashamatni ko\u2018rsatish","Oddiy odamlar bilan munosabat o\u2018rnatish istagining belgisi","Mahallani sotib olmoq","Otaning buyrug\u2018ini bajarish"], ans:1, diff:"hard"},
+  {q:`Kitobning nomi "Binafsha shu\u2018lasi" qaysi his-tuyg\u2018uni uyg\u2018otadi?`, opts:["Qo\u2018rquv","Nafis go\u2018zallik va sog\u2018inch","G\u2018azab","Quvonch"], ans:1, diff:"med"},
+  {q:`Hikoyada "kichik ko\u2018zgu" iborasi neni anglatadi?`, opts:["Uyning dekorasiyasi","Jamiyatning kichik aksi — mahalla hayoti orqali katta muammolarni ko\u2018rsatish","Qizning ko\u2018zgusi","Soqchilar nazorati"], ans:1, diff:"hard"},
+  {q:`Hae otasiga qarama-qarshi turishi asosan nima orqali ifodalanadi?`, opts:["U uydan qochadi","U so\u2018z va harakati bilan otasi qarashlari bilan kelishmaydi","U jim o\u2018tiradi","U yig\u2018laydi"], ans:1, diff:"hard"},
+  {q:`Yozuvchi dialog orqali asosan nimani ifodalaydi?`, opts:["Qahramonlar o\u2018rtasidagi hokimiyat munosabatlarini","Kundalik hayot mayda detallarini","Tarixiy voqealarni","Tabiat tasvirini"], ans:0, diff:"hard"},
+  {q:`Kitobda tasvir uslubi qaysi janrga yaqin?`, opts:["She\u2018riyat","Ijtimoiy-psixologik nasr","Ilmiy asar","Ertak"], ans:1, diff:"med"},
+  {q:`Muallif kim?`, opts:["Murod Shoshiy","Usoma Muslim","Nodira Ibrohimova","Sandarayu Narisov"], ans:1, diff:"med"},
+  {q:`Tarjimon kim?`, opts:["Usoma Muslim","Murod Shoshiy","Farodin Haydar","Adixon Saidov"], ans:1, diff:"med"},
+  {q:`Kitob muqovasida nima tasviri bor?`, opts:["Binafsha guli","Sehrli kitob va yorug\u2018lik","Tog\u2018 manzarasi","Ot"], ans:1, diff:"med"},
+  {q:`Quyidagilardan qaysi biri birinchi ro\u2018y berdi?`, opts:["Ota soqchilarga buyruq berdi","Hae mahallaga kulcha ulashdi","Qasrga jihoz keltira boshlashdi","Devor qurildi"], ans:3, diff:"hard"},
+  {q:`Xalima kulchalarni mahallaga tarqatgandan keyin nima bo\u2018ldi?`, opts:["Ota uni maqtadi","Ota kulchalarni tashlashni buyurdi","Ota kulib qo\u2018ydi","Hae mamnun bo\u2018ldi"], ans:1, diff:"hard"},
+  {q:`Ota "Seni kim aytdi ularga pul qo\u2018shib bergin deb?!" degan gapni kimga aytdi?`, opts:["Haega","Xalimaga","Soqchiga","Hojiga"], ans:1, diff:"med"},
+  {q:`Uyga Hae ko\u2018chib kelganidan keyin qancha vaqt o\u2018tib soqchilar tartibda chiqdi?`, opts:["Ertasi kuni","Bir necha kun o\u2018tib","Bir oy o\u2018tib","Shu kuni kechqurun"], ans:0, diff:"hard"},
+  {q:`Ota Xalimaga Haening onasi haqida gapini qachon aytdi?`, opts:["Kechasi","Ertasi kuni tong","Tushlikda","Ertalab ishga ketishdan oldin"], ans:1, diff:"hard"},
+  {q:`Otaning qaysi odati hikoya davomida qayta-qayta tilga olinadi?`, opts:["Ko\u2018p ovqat yeyishi","Tamaki chekish (trubka)","Qo\u2018shiq aytishi","Kitob o\u2018qishi"], ans:1, diff:"med"},
+  {q:`Xalima kulchalarni qayerga olib ketdi?`, opts:["Hovliga","Oshxonaga","O\u2018z xonasiga","Qasrdan tashqariga"], ans:1, diff:"hard"},
+  {q:`Hae tashqariga chiqayotganda qanday kiyingan edi?`, opts:["Oddiy kiyimda","Bejirim, nafis kiyimda, qimmatbaho sumkacha bilan","Harbiy kiyimda","Xizmatkor kabi"], ans:1, diff:"med"},
+  {q:`Keksa ayol savatini ochganda ichida nima bor edi?`, opts:["Non","Pul qo\u2018yilgan kulchalar","Gul","Meva"], ans:1, diff:"hard"},
+  {q:`Hae uy sohibiga qanday gap bilan murojaat qildi?`, opts:["Do\u2018stona taklif bilan","Soxta tabassum bilan iliq salom va minnatdorlik bilan","Buyruq ohangi bilan","Jim qaradi"], ans:1, diff:"hard"},
+  {q:`Qasrda nechanchi qavat bor ekani matnda eslatiladi?`, opts:["Ikki qavat","Yuqori qavat (bir necha qavat mavjud)","Bir qavat","To\u2018rt qavat"], ans:1, diff:"hard"},
+  {q:`Haening yoshi taxminan qancha?`, opts:["10-12 yosh","O\u2018n ikki yoshlar chamasi","30-40 yosh","20 yoshlar chamasi"], ans:1, diff:"med"},
+  {q:`Ota soqchilarni chaqirib nima dedi?`, opts:["Ertaga qizim yana tashqariga chiqadi, siz uzoqdan kuzatasiz","Ertaga ketasiz","Hoziroq qizimni tashqariga chiqaring","Qizimni uyda qoling"], ans:0, diff:"hard"},
+  {q:`Hae Xalimaning ko\u2018zlaridagi yoshni ko\u2018rib nima qildi?`, opts:["Yig\u2018ladi","Og\u2018zini kafti bilan o\u2018pdi","Indamadi","Xalimani turtdi"], ans:1, diff:"hard"},
+  {q:`Ota soqchilarga qanday munosabatda bo\u2018ldi?`, opts:["Ularga hurmat bilan qaradi","Ularni ish buyuruvchi yuqoridan turib boshqardi","Ularga o\u2018rtoqlarcha qaradi","Ularga befarq edi"], ans:1, diff:"med"},
+  {q:`Muyosfid gaplariga mahallaliкlar dastlab qanday qaradi?`, opts:["Ishonishdi","Shubha bilan qarashdi","Kulib yuborishdi","Unga g\u2018azab bilan qarashdi"], ans:1, diff:"hard"},
+];
+
+const openQuestions = [
+  {q:`"Kichik ko\u2018zgu" hikoyasining asosiy mavzusi nima deb o\u2018ylaysiz? Fikringizni asoslang.`, ans:`Asosiy mavzu — boylik va ijtimoiy tabaqalanish, boylarning oddiy xalqdan o\u2018zini ajratishi. Devor bu ajralishning ramzidir. Hae esa shu devorni yaxshilik bilan yengishga harakat qiladi.`},
+  {q:`Devor qurilishi hikoyada qanday ramziy ma\u2018no kasb etadi?`, ans:`Devor faqat jismoniy to\u2018siq emas, balki boylar va oddiy xalq o\u2018rtasidagi ijtimoiy va ma\u2018naviy uzoqlikni ifodalaydi. Boy oila o\u2018zini atrofdan ajratib, yolg\u2018izlikda yashaydi.`},
+  {q:`Haening xarakterini tavsiflab bering. U qanday qahramon?`, ans:`Hae yoshi kichik, lekin keng ko\u2018ngillilik va adolat tuyg\u2018usiga ega. U otasining kibrli muhitida yashasa ham, oddiy odamlarga mehr ko\u2018rsatishga intiladi. Kulcha ulashish — uning tabiiy mehribonligining ifodasi.`},
+  {q:`Ota Hae bilan qanday munosabatda bo\u2018ladi? Bu munosabat qanday ziddiyatni keltirib chiqaradi?`, ans:`Ota qizini sevadi, lekin nazoratchi va qattiq tarbiyachi. U qiziga erkinlik bermaydi, kibrli dunyoqarashi tufayli Haening oddiy odamlarga yaxshilik qilishiga qarshi chiqadi. Bu "sevgi bilan nazorat" ziddiyatini keltirib chiqaradi.`},
+  {q:`Xalima hikoyada qanday rol o\u2018ynaydi?`, ans:`Xalima Haening ishonchli xizmatkor va himoyachisi. U erkin gapira olmasa ham, Haega nisbatan cheksiz sodiqlik ko\u2018rsatadi. U xojasining buyruqlari bilan Haega bo\u2018lgan mehrini muvozanat qilishga majbur.`},
+  {q:`Muyosfid mahalla muhitida qanday qo\u2018shimcha vazifani bajaradi?`, ans:`Muyosfid xalq og\u2018zi, jamoaning axborot va fikr markazi. U voqealarni mahallaga yetkazadi, eski tarixni biladi. Lekin o\u2018zi ham noaniq — ba\u2018zan noto\u2018g\u2018ri taxminlar qiladi.`},
+  {q:`Mahalla aholisining boy oilaga bo\u2018lgan qiziqishini qanday ifodalash mumkin?`, ans:`Qiziqish ikki xil: salbiy (boylar nima uchun bu yerda, ularni tanqid qilish) va ijobiy (yangi qo\u2018shnilarni ko\u2018rish istagи, kulchani mamnuniyat bilan olish). Bu inson tabiiyligini aks ettiradi.`},
+  {q:`Hikoyada ijtimoiy tengsizlik qanday aks ettirilgan?`, ans:`Boy ota va uning nazariy "past tabaqali" qo\u2018shnilari o\u2018rtasidagi farq: soqchilar, hashamatli mashina, qimmatbaho kiyimlar — bularning hammasi tengsizlikni ko\u2018rsatadi. Lekin Hae bu chegara ko\u2018prigini kulcha orqali kesib o\u2018tmoqchi bo\u2018ladi.`},
+  {q:`"Taqi-zoti past odamlarni erga urib bo\u2018larkanmi?!" degan gap kimning og\u2018zidan chiqdi va bu nima haqida gapiradi?`, ans:`Bu Haening og\u2018zidan chiqdi. Bu uning ijtimoiy adolat haqidagi bilimi va otasining fikriga to\u2018g\u2018ridan to\u2018g\u2018ri e\u2018tirozi. Yosh qiz bo\u2018lishiga qaramay, u odamlar qiymatini kelib chiqishi bilan emas, insonligi bilan o\u2018lchaydi.`},
+  {q:`Otaning "Sening g\u2018oyangmi?" degan savoliga Hae qanday javob berdi va bu nima anglatadi?`, ans:`Hae "Ha, mening g\u2018oyam edi!" deb javob berdi. Bu uning o\u2018z fikriga egaligini va otasidan qo\u2018rqmasligini, yaxshilik uchun mas\u2018uliyatni o\u2018z zimmasiga olishini ko\u2018rsatadi.`},
+  {q:`Haening kulcha ulashish harakati va otasining uni man etishi qanday falsafiy qarama-qarshilikni ifodalaydi?`, ans:`Hae insonparvarlik va tenglikni ifodalaydi; ota esa sinf manfaati va kibrni. Kulcha — oddiy narsa, lekin ramziy ko\u2018prik. Bu harakat "Boylik odamni ajratishi kerakmi?" degan savolni ko\u2018taradi.`},
+  {q:`Hikoyada "ko\u2018zgu" metaforasi qanday ishlatilgan?`, ans:`Hikoyaning nomi "Kichik ko\u2018zgu" — mahalla kichik bir oyna bo\u2018lib, unda katta jamiyatning illatlari (boylik, kibrlilik, ajralish) ko\u2018rinadi. Kichik voqealar orqali katta haqiqat ko\u2018rsatiladi.`},
+  {q:`Haening xulq-atvori orqali muallif qanday axloqiy xabarni yetkazmoqda?`, ans:`Axloqiy xabar: insonning qiymati uning kelib chiqishi yoki boyligida emas, qalbining kengligi va oddiy odamlarga muomalasiданdir. Hae bu idealning timsoli.`},
+  {q:`Ota kimligini bildiruvchi eng muhim uchta detal nima?`, ans:`1) Tamaki trubkasi — u bilan qo\u2018lida yurar, bu uning qattiqqo\u2018lligi va o\u2018z dunyosiga yopiq ekanligining belgisi. 2) Soqchilar — nazorat va qo\u2018rquv muhiti yaratadi. 3) "Taqi-zoti past" iborasi — ijtimoiy kibrining so\u2018z bilan ifodasi.`},
+  {q:`Xalimaning yig\u2018lashi va Haening uni o\u2018pishi sahnasining emotsional ahamiyati nima?`, ans:`Bu sahna ikki odam o\u2018rtasidagi haqiqiy muhabbat va sadoqatni ko\u2018rsatadi, ularning ijtimoiy farqidan qat\u2018iy nazar. Hae Xalimani ten sifatida ko\u2018radi — bu uning asosiy fazilati.`},
+  {q:`Hikoyada kechaniki va ertalabki sahnalarning farqi nima?`, ans:`Kechagi sahnalar ziddiyatli, keskin — ota va Hae o\u2018rtasidagi tortishuv. Ertalabki sahnalar yumshoq, mehr bilan to\u2018la — Xalima va Hae o\u2018rtasidagi munosabat. Bu "gijgijlovchi kecha" va "tinch tong" kontrastidir.`},
+  {q:`Ota nihoyat nimaga rozi bo\u2018ldi?`, ans:`Ota so\u2018ng mahallaga kulchalar tarqatishga rozi bo\u2018ldi va buni Haening o\u2018z qo\u2018li bilan topshirishni buyurdi — bu biroz yumshaganligini ko\u2018rsatadi.`},
+  {q:`Soqchilarning hikoyada tutgan o\u2018rni nima?`, ans:`Soqchilar otaning nazorat mexanizmi. Ular Haega himoya ham, qamoq ham. Ularning mavjudligi Haening "erkin bo\u2018lmagan erkinligini" ko\u2018rsatadi.`},
+  {q:`Yosh Hae o\u2018z yoshiga nisbatan qanday yetuklikni ko\u2018rsatadi?`, ans:`U o\u2018n ikki yoshlar atrofida bo\u2018lsa ham, adolat hissiyoti kuchli, o\u2018ziga ega, kattalar bilan bahslasha oladi, odamlarni qadrini biladi. Bu yozuvchining she\u2018riy idealizmi — bolalardagi sof insoniyatni ko\u2018rsatish.`},
+  {q:`Kulchalar bilan pul topilgani sahnasini tahlil qiling.`, ans:`Bu sahna komik bo\u2018lib, Xalima Haening niyatini tushunmagan holda kulchalar ustiga pul ham qo\u2018shib yuborgan. Bu mehribonlikning "haddan oshgan" holati, lekin otaning g\u2018azabini yanada qizdiradi — bu dramaning yumorli momentidir.`},
+  {q:`Kitobning bosh g\u2018oyasini bir jumlada ifodalang.`, ans:`Boy oila devori atrofidagi mahallada yashagan yosh qiz Haening oddiy odamlarga ko\u2018rsatgan mehribonligi, otasining kibri bilan to\u2018qnashib, insoniylik boylikdan ustun ekanini ko\u2018rsatadi.`},
+  {q:`Ota xato qilyaptimi yoki to\u2018g\u2018ri? Ikki tomonni muhokama qiling.`, ans:`To\u2018g\u2018ri tomoni: ota qizini himoya qilmoqchi, xavflardan asramoqchi. Xato tomoni: nazorat ortiq darajada, odamlarga past nazar bilan qarash noto\u2018g\u2018ri, qizining erkin rivojlanishiga to\u2018sqinlik qiladi. Ikki tomonni e\u2018tirof etish muhim.`},
+  {q:`Haening harakati donishmondlik belgisimi yoki soddalikmi?`, ans:`Har ikkalasi ham. U sodda — kulchaga pul qo\u2018shilganini bilmagan. Lekin donishmand — oddiy odamlarning g\u2018ururini hurmat qilish kerakligini his qiladi. Bu "sof yurakli donishmandlik".`},
+  {q:`Muyosfid nima uchun o\u2018z fikridan qaytmadi va "Bu menga muhim emas!" dedi?`, ans:`U mahallaliklarning shubhasini sezdi va o\u2018z bilimiga ishonar edi. Bu uning mustaqil tafakkuri va jamoat bosimiga bermayotganligining belgisi.`},
+  {q:`Uy sohibi Haeni qanday qarshi oldi va bu nima haqida gapiradi?`, ans:`U hayron va norozilik bilan qarshi oldi: "Bu erga kelishingizdan avval hech kim men bilan maslahat qilmadi!" Bu mahalla va yangi boylar o\u2018rtasidagi dastlabki ishonchsizlikni ifodalaydi.`},
+  {q:`Hikoya nihoyasida kim ma\u2018naviy g\u2018alaba qiladi: Hae yoki otasimi?`, ans:`Hae ma\u2018naviy g\u2018alaba qiladi — ota oxirida kulcha ulashishga rozi bo\u2018ladi. Lekin bu to\u2018liq g\u2018alaba emas, chunki ota hali ham nazoratini saqlab qoladi. Bu ochiq final — kurash davom etadi.`},
+  {q:`Agar siz Haening o\u2018rnida bo\u2018lsangiz, otangizga nima degan bo\u2018lardingiz?`, ans:`Erkin javob. Misol: Otam, odamlar bizning qasr qurdik deb o\u2018z-o\u2018zicha boy deymasak ham, ular bilan yonma-yon bo\u2018lsak, ko\u2018nglimizdagi devori ham qulab ketadi.`},
+  {q:`Yozuvchi "Boy" va "Kambag\u2018al" tushunchalarini qanday ko\u2018rsatadi?`, ans:`Yozuvchi boylikni faqat pulda emas, ma\u2018naviyatda ham o\u2018lchaydi. Boy — devori baland, lekin qalbi yopiq. Mahalla kambag\u2018allari — moddiy jihatdan kam, lekin jamoa ruhi kuchli.`},
+  {q:`Otaning kulchani tarqatishga rozi bo\u2018lishi nima anglatadi?`, ans:`Bu otaning og\u2018zaki roz bo\u2018lmasa ham, amalda qizining g\u2018oyasini qabul qilganini ko\u2018rsatadi. U "jim bo\u2018l" deydi, lekin kulchani tarqatishga to\u2018sqinlik qilmaydi — bu uning ichki o\u2018zgarishining boshlanishi bo\u2018lishi mumkin.`},
+  {q:`Hikoyada "tamaki trubkasi" obrazining ahamiyatini tushuntiring.`, ans:`Trubka otaning doimiy atributidir. U fikrlayotganda, bosimga tushganda, gaplashganda trubkasini ishlatadi. Bu uning his-tuyg\u2018ularini yashirish usuli. Trubka otaning murakkab ichki dunyosining ramziy ifodasi.`},
+  {q:`Mahalla aholisining boy oilaga bo\u2018lgan munosabati vaqt o\u2018tishi bilan qanday o\u2018zgardi?`, ans:`Dastlab qiziqish va shubha, keyin hasad va tanqid, so\u2018ngra kulcha orqali birinchi aloqa. Mahalla hali ham nazorat qiladi, lekin Hae ularning qalbini biroz qizdirdi.`},
+  {q:`"Kichik ko\u2018zgu" sarlavhasi hikoyaning qaysi jihatini eng yaxshi ifodalaydi?`, ans:`Kichik mahalla — katta jamiyatning kichraytirilgan aksi. Bitta ko\u2018cha va uning sakinlari orqali jamiyatning muammolari: tengsizlik, kibrlilik, lekin shu bilan birga oddiy odamlardagi mehr — bularning hammasi ko\u2018rinadi.`},
+  {q:`Hikoyada qanday qarama-qarshi juftliklar (antiteza) ishlatilgan?`, ans:`Qasr/mahalla; Boy/kambag\u2018al; Nazorat/erkinlik; Kibrlilik/mehribonlik; Keksa (ota)/yosh (Hae); Devor/ko\u2018prik.`},
+  {q:`Muallif dialoglarni qanday maqsadda ishlatgan?`, ans:`Dialoglar qahramonlarning ichki dunyosini, ijtimoiy mavqeini va ziddiyatini to\u2018g\u2018ridan to\u2018g\u2018ri ko\u2018rsatadi. Uslub tabiiy, hayotiy — tarjimon Murod Shoshiy o\u2018zbek tiliga yaqin holda aks ettirgan.`},
+  {q:`Hikoyada tasvir etilgan muhitni — qasr va mahallani — qanday farq qilasiz?`, ans:`Qasr: tartibli, nazoratli, sovuq, hashamatli. Mahalla: tartibsizroq, ochiq, issiq munosabatli, oddiy. Bu ikki muhit Haening ikki dunyosi — u ularni qo\u2018shishga urinadi.`},
+  {q:`Xalimaning "Hojam, Hae xonimning holati juda yosh..." degan gapi nima haqida?`, ans:`Xalima Haening yosh bo\u2018lishiga qaramay, hayotning og\u2018irliklaridan xabardorligini biladi. Bu gapda ham himoya, ham ogohlantirish bor — Xalima Haeni qo\u2018riqlaydi.`},
+  {q:`Hikoyada hashamatli mashina tasviri qanday rol o\u2018ynaydi?`, ans:`Hashamatli mashina boy oilaning ijtimoiy maqomini ko\u2018rsatadi. Mahallaliкlar uchun bu ajib va hayratlanarli narsa — bu detal sinf farqining jismoniy ifodasidir.`},
+  {q:`Bu hikoyaning davomini qanday tasavvur qilasiz?`, ans:`Erkin javob. Misol: Hae mahalla bolalari bilan do\u2018st bo\u2018lib, otalar asta-sekin o\u2018zgarib borar, oxirida qasr qo\u2018shnilarinikiga aylanar.`},
+  {q:`Haega xat yozing — uning harakatini maqtab yoki tanqid qilib.`, ans:`Erkin javob. Misol: Hae, sening jasurliging ajoyib. Sen boylikning kibrini yaxshilik bilan yengmoqchi bo\u2018lding. Bu harakating kichik bo\u2018lib ko\u2018rinsa ham, uning ta\u2018siri katta.`},
+  {q:`Otaga maslahat bering — uning tarbiya uslubini qanday yaxshilash mumkin?`, ans:`Erkin javob. Maslahat: Qizingizga ko\u2018proq erkinlik bering, odamlarga past qaramang, mehribonlikni zaiflik deb bilmang.`},
+  {q:`Hikoyada eng ta\u2018sirchan sahna qaysi va nima uchun?`, ans:`Ko\u2018pchilik uchun — Haening kulcha ulashgani va uy sohibining hayron bo\u2018lishi sahnasi. Bu oddiy harakat bilan katta to\u2018siqni yengishning tasviriy ifodasi.`},
+  {q:`Bu hikoya bugungi O\u2018zbekiston jamiyatiga qanchalik mos keladi?`, ans:`Juda mos: boylik va kambag\u2018allik o\u2018rtasidagi uzoqlashuv, yangi qurilayotgan elita mahallalari, oddiy odamlarning e\u2018tiborsiz qolishi — bular hozirgi O\u2018zbekistonda ham kuzatiladi.`},
+  {q:`Kitobning bag\u2018ishlov sahifasidagi "Menga harf tanigan, qalbim ardogidagi Onaga bag\u2018ishlayman!" iborasini tushuntiring.`, ans:`Muallif bu kitobni unga savodxonlikni o\u2018rgatgan va qalbini rivojlantirishda asosiy rol o\u2018ynagan onasiga bag\u2018ishlagan. Bu ona tarbiyasi va ta\u2018lim qadriga chuqur hurmat ifodasi.`},
+  {q:`Falaq nashr nomi nimani anglatadi va bu kitob bilan qanday bog\u2018liq?`, ans:`Falaq — osmon, fazo. Bu nom noshirxonaning buyuk maqsadlar sari intilishini bildiradi. Kitob ham inson ruhini balandlikka ko\u2018tarishga qaratilgan — ramziy uyg\u2018unlik bor.`},
+  {q:`"Bisotingda qancha harf bor? Barini xayolingda tartiblay olasanmi?" satrlarining ma\u2018nosi nima?`, ans:`Bu o\u2018quvchiga savol: o\u2018qigan bilimlaringni qanchalik tartibga sola olasan? Kitob faqat o\u2018qib qo\u2018yiladigan narsa emas, balki ichingda tartibga solinadigan ma\u2018naviy xazina.`},
+  {q:`Bu kitob sizga qanday ta\u2018sir qildi? Undan qanday hayotiy dars oldingiz?`, ans:`Erkin javob. Misol: Bu kitob menga boylikdan ko\u2018ra mehribonlik qimmatli ekanini eslatdi. Hae kabi kichik harakatlar bilan katta o\u2018zgarish yaratish mumkin.`},
+  {q:`Kitob 5000 nusxada chop etilgan. Bu o\u2018zbek kitob bozori uchun ko\u2018pmi yoki ozmi?`, ans:`O\u2018rta miqdor. O\u2018zbekiston aholisi 35+ million, lekin kitob o\u2018quvchilar soni kam. Shunga qaramay, yaxshi sifatli asar uchun 5000 nusxa birinchi bosim uchun ma\u2018qul. Talabga qarab qayta nashr qilinishi mumkin.`},
+  {q:`Siz bu kitobni do\u2018stingizga tavsiya qilarmidingiz? Nima uchun?`, ans:`Erkin javob. Misol: Ha, tavsiya qilardim, chunki hikoya qisqa va ta\u2018sirchan. Ijtimoiy adolat va insoniy munosabatlar haqida o\u2018ylashga undaydi.`},
+];
+
+// ===================== STATE =====================
+let score = 0;
+let answered = new Set();
+
+// ===================== RENDER =====================
+function renderTests() {
+  const c = document.getElementById('questions-container');
+  c.innerHTML = testQuestions.map((q, i) => `
+    <div class="q-card" id="qcard-${i}">
+      <div class="q-header">
+        <div class="q-num">${i+1}</div>
+        <div class="q-text">${q.q}</div>
+        <span class="q-difficulty diff-${q.diff==='hard'?'hard':'med'}">${q.diff==='hard'?'Qiyin':'O\'rta'}</span>
+      </div>
+      <div class="options">
+        ${q.opts.map((o, j) => `
+          <button class="option" id="opt-${i}-${j}" onclick="selectOption(${i},${j})">
+            <span class="opt-letter">${'ABCD'[j]}</span>
+            ${o}
+          </button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb-${i}"></div>
+    </div>
+  `).join('');
+}
+
+function renderOpen() {
+  const c = document.getElementById('open-container');
+  c.innerHTML = openQuestions.map((q, i) => `
+    <div class="open-q">
+      <div class="open-q-header">
+        <div class="open-num">${i+1}</div>
+        <div class="q-text">${q.q}</div>
+      </div>
+      <textarea placeholder="Bu yerga javobingizni yozing..." rows="3"></textarea>
+      <br>
+      <button class="show-answer-btn" onclick="toggleAnswer(${i})">💡 Namunaviy javob</button>
+      <div class="model-answer" id="ma-${i}">
+        <div class="model-label">Namunaviy javob</div>
+        ${q.ans}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAnswer(i) {
+  const el = document.getElementById('ma-'+i);
+  el.classList.toggle('show');
+}
+
+function selectOption(qi, oi) {
+  if (answered.has(qi)) return;
+  answered.add(qi);
+  const q = testQuestions[qi];
+  const correct = q.ans === oi;
+  if (correct) score++;
+
+  // Style options
+  for (let j = 0; j < q.opts.length; j++) {
+    const btn = document.getElementById(`opt-${qi}-${j}`);
+    btn.classList.add('disabled');
+    if (j === oi && correct) btn.classList.add('selected-correct');
+    else if (j === oi && !correct) btn.classList.add('selected-wrong');
+    else if (j === q.ans) btn.classList.add('reveal-correct');
+  }
+
+  // Feedback
+  const fb = document.getElementById(`fb-${qi}`);
+  fb.textContent = correct ? '✅ To\'g\'ri javob!' : `❌ Noto'g'ri. To'g'ri javob: ${q.opts[q.ans]}`;
+  fb.className = `feedback show ${correct ? 'correct' : 'wrong'}`;
+
+  updateScore();
+}
+
+function updateScore() {
+  document.getElementById('scoreDisplay').textContent = `${score} / 50`;
+  document.getElementById('answeredCount').textContent = `${answered.size} ta javob berildi`;
+  document.getElementById('progressFill').style.width = (answered.size / 50 * 100) + '%';
+}
+
+function submitTest() {
+  // fill unanswered
+  testQuestions.forEach((q, i) => {
+    if (!answered.has(i)) {
+      answered.add(i);
+      for (let j = 0; j < q.opts.length; j++) {
+        const btn = document.getElementById(`opt-${i}-${j}`);
+        btn.classList.add('disabled');
+        if (j === q.ans) btn.classList.add('reveal-correct');
+      }
+    }
+  });
+  updateScore();
+  showResult();
+}
+
+function showResult() {
+  const panel = document.getElementById('result-panel');
+  const pct = score / 50 * 100;
+  let badge = '', color = '';
+  if (pct >= 90) { badge = '🏆 A\'lo! Siz kitobni mukammal o\'qigansiz!'; color='#2d7a4e'; }
+  else if (pct >= 70) { badge = '👍 Yaxshi! Asarni yaxshi tushungansiz.'; color='#5a6d2a'; }
+  else if (pct >= 50) { badge = '📖 O\'rtacha. Kitobni qayta ko\'rib chiqing.'; color='#8b5000'; }
+  else { badge = '📚 Kitobni diqqat bilan o\'qing.'; color='#8b2020'; }
+
+  document.getElementById('finalScore').textContent = `${score}/50`;
+  const b = document.getElementById('resultBadge');
+  b.textContent = badge;
+  b.style.background = color + '20';
+  b.style.color = color;
+  panel.classList.add('show');
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetTest() {
+  score = 0;
+  answered = new Set();
+  document.getElementById('result-panel').classList.remove('show');
+  updateScore();
+  renderTests();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  event.target.classList.add('active');
+  document.getElementById('scoreBar').style.display = tab === 'test' ? 'flex' : 'none';
+}
+
+// Init
+renderTests();
+renderOpen();
+document.getElementById('scoreBar').style.display = 'flex';
+</script>
+</body>
+</html>
